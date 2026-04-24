@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-bg text-dark-text font-sans;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  ::selection {
+    background: rgba(124, 58, 237, 0.4);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply border border-dark-border bg-dark-card/80 backdrop-blur-xl
+           shadow-glow-card shadow-inner-glow
+           hover:border-electric-indigo/40
+           transition-all duration-300;
+    background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(124,58,237,0.05) 100%);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-electric bg-clip-text text-transparent;
+    background-size: 200% 200%;
+  }
+
+  .skill-bar {
+    @apply h-1.5 rounded-full bg-dark-muted overflow-hidden;
+  }
+
+  .skill-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #3B82F6, #7C3AED);
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.5);
+  }
+
+  .nav-pill {
+    @apply text-xs tracking-wider text-dark-text/60
+           hover:text-electric-blue-light transition-colors duration-200;
+  }
+
+  .tag-badge {
+    @apply px-3 py-1 rounded-full border border-electric-indigo/30
+           text-xs text-electric-blue-light/80
+           bg-electric-indigo/10
+           hover:bg-electric-indigo/20 transition-colors duration-200;
+  }
+}
